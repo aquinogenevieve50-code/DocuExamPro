@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workspace | DOCU-EXAM PRO</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- SVG Filters for Forensic Light Source Simulation -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+        <filter id="filter-red">
+            <feColorMatrix type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="filter-green">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+        </filter>
+        <filter id="filter-blue">
+            <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+        </filter>
+    </svg>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand" href="index.html">
+                <i class="fa-solid fa-magnifying-glass-chart me-2"></i>DOCU-EXAM PRO
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="exam.html">Examination Workspace</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="qa.html">Q&A Board</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="help.html">Help</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container-fluid py-4 px-4 flex-grow-1 d-flex flex-column">
+        
+        <!-- Workflow Progress Bar -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="position-relative m-4">
+                    <div class="progress" style="height: 2px;">
+                        <div class="progress-bar bg-primary" id="workflow-progress" role="progressbar" style="width: 0%;" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <button type="button" class="position-absolute top-0 start-0 translate-middle btn btn-sm btn-primary rounded-pill step-btn" style="width: 2rem; height:2rem;" id="step1-btn">1</button>
+                    <button type="button" class="position-absolute top-0 start-33 translate-middle btn btn-sm btn-secondary rounded-pill step-btn" style="width: 2rem; height:2rem; left: 33.33%;" id="step2-btn">2</button>
+                    <button type="button" class="position-absolute top-0 start-66 translate-middle btn btn-sm btn-secondary rounded-pill step-btn" style="width: 2rem; height:2rem; left: 66.66%;" id="step3-btn">3</button>
+                    <button type="button" class="position-absolute top-0 start-100 translate-middle btn btn-sm btn-secondary rounded-pill step-btn" style="width: 2rem; height:2rem;" id="step4-btn">4</button>
+                </div>
+                <div class="d-flex justify-content-between mx-3 text-muted small fw-bold mt-2">
+                    <span id="step1-text" class="text-primary">Upload Document</span>
+                    <span id="step2-text">Inspect & Enhance</span>
+                    <span id="step3-text">Record Findings</span>
+                    <span id="step4-text">Report Complete</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="row flex-grow-1 g-4">
+            
+            <!-- Left Column: Workspace & Image Input -->
+            <div class="col-lg-8 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h4 class="mb-0">Document Workspace</h4>
+                    <div>
+                        <button class="btn btn-outline-secondary btn-sm me-2" id="btn-upload-ref">
+                            <i class="fa-solid fa-file-image me-1"></i> Add Reference
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm me-2" id="btn-upload">
+                            <i class="fa-solid fa-upload me-1"></i> Upload Image
+                        </button>
+                        <button class="btn btn-outline-primary btn-sm" id="btn-camera">
+                            <i class="fa-solid fa-camera me-1"></i> Use Camera
+                        </button>
+                        <input type="file" id="file-input" accept="image/jpeg, image/png" style="display: none;">
+                        <input type="file" id="file-ref-input" accept="image/jpeg, image/png" style="display: none;">
+                    </div>
+                </div>
+
+                <div class="exam-workspace flex-grow-1" id="workspace">
+                    <div class="text-center text-muted" id="placeholder-text">
+                        <i class="fa-regular fa-image display-1 mb-3"></i>
+                        <p class="lead">Please upload an image or use the camera to begin examination.</p>
+                    </div>
+                    <!-- The image or canvas will go here -->
+                </div>
+            </div>
+
+            <!-- Right Column: Tools & Notes -->
+            <div class="col-lg-4 d-flex flex-column">
+                
+                <!-- Enhancement Tools -->
+                <div class="tool-sidebar mb-4">
+                    <h5 class="mb-3 border-bottom pb-2">Enhancement Tools</h5>
+                    
+                    <div class="mb-3 d-none" id="target-selector-container">
+                        <label class="form-label d-block text-muted small mb-1">Target Document</label>
+                        <div class="btn-group w-100" role="group">
+                            <input type="radio" class="btn-check" name="targetDoc" id="target-both" value="both" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary btn-sm" for="target-both">Both (Sync)</label>
+
+                            <input type="radio" class="btn-check" name="targetDoc" id="target-questioned" value="questioned" autocomplete="off">
+                            <label class="btn btn-outline-primary btn-sm" for="target-questioned">Questioned</label>
+                          
+                            <input type="radio" class="btn-check" name="targetDoc" id="target-reference" value="reference" autocomplete="off">
+                            <label class="btn btn-outline-primary btn-sm" for="target-reference">Reference</label>
+                        </div>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <button class="btn btn-light w-100 border" id="btn-zoom-in" disabled>
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Zoom In
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-light w-100 border" id="btn-zoom-out" disabled>
+                                <i class="fa-solid fa-magnifying-glass-minus"></i> Zoom Out
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-light w-100 border" id="btn-rotate-left" disabled>
+                                <i class="fa-solid fa-rotate-left"></i> Rotate L
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-light w-100 border" id="btn-rotate-right" disabled>
+                                <i class="fa-solid fa-rotate-right"></i> Rotate R
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="brightness-slider" class="form-label d-flex justify-content-between">
+                            <span>Brightness</span>
+                            <span id="brightness-val" class="text-muted small">100%</span>
+                        </label>
+                        <input type="range" class="form-range" id="brightness-slider" min="0" max="200" value="100" disabled>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="contrast-slider" class="form-label d-flex justify-content-between">
+                            <span>Contrast</span>
+                            <span id="contrast-val" class="text-muted small">100%</span>
+                        </label>
+                        <input type="range" class="form-range" id="contrast-slider" min="0" max="200" value="100" disabled>
+                    </div>
+
+                    <div class="form-check form-switch mb-4">
+                        <input class="form-check-input" type="checkbox" role="switch" id="grayscale-toggle" disabled>
+                        <label class="form-check-label" for="grayscale-toggle">Enable Grayscale</label>
+                    </div>
+
+                    <button class="btn btn-outline-danger w-100" id="btn-reset" disabled>
+                        <i class="fa-solid fa-rotate me-2"></i> Reset Enhancements
+                    </button>
+                </div>
+
+                <!-- Forensic Light Filters -->
+                <div class="tool-sidebar mb-4">
+                    <h5 class="mb-4 border-bottom pb-2 text-warning"><i class="fa-solid fa-lightbulb me-2"></i>Forensic Light Filters</h5>
+                    <div class="row g-2 mb-2">
+                        <div class="col-6">
+                            <button class="btn btn-dark w-100 btn-sm filter-btn" data-filter="none" disabled>
+                                Normal Light
+                            </button>
+                        </div>
+                        <div class="col-6">
+                            <button class="btn btn-outline-dark w-100 btn-sm filter-btn" data-filter="invert" disabled>
+                                Invert (IR Sim)
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-outline-danger w-100 btn-sm filter-btn" data-filter="red" disabled>
+                                Red
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-outline-success w-100 btn-sm filter-btn" data-filter="green" disabled>
+                                Green
+                            </button>
+                        </div>
+                        <div class="col-4">
+                            <button class="btn btn-outline-primary w-100 btn-sm filter-btn" data-filter="blue" disabled>
+                                Blue
+                            </button>
+                        </div>
+                    </div>
+                    <small class="text-muted" style="font-size: 0.75rem;">Isolating color channels can reveal hidden alterations.</small>
+                </div>
+
+                <!-- Examination Notes & Report -->
+                <div class="tool-sidebar flex-grow-1 d-flex flex-column">
+                    <h5 class="mb-4 border-bottom pb-2">Examination Notes</h5>
+                    
+                    <form id="notes-form" class="flex-grow-1 d-flex flex-column">
+                        <div class="mb-3">
+                            <label for="examiner-name" class="form-label">Examiner Name</label>
+                            <input type="text" class="form-control" id="examiner-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="document-type" class="form-label">Document Type</label>
+                            <input type="text" class="form-control" id="document-type" placeholder="e.g. Passport, Check, Letter" required>
+                        </div>
+                        <div class="mb-3 flex-grow-1 d-flex flex-column">
+                            <label for="findings" class="form-label">Findings</label>
+                            <textarea class="form-control flex-grow-1" id="findings" style="min-height: 100px;" placeholder="Describe observations..." required></textarea>
+                        </div>
+                        <div class="mb-4">
+                            <label for="remarks" class="form-label">Remarks</label>
+                            <textarea class="form-control" id="remarks" rows="2" placeholder="Additional remarks..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary w-100 mt-auto" id="btn-generate-pdf" disabled>
+                            <i class="fa-solid fa-file-pdf me-2"></i> Generate PDF Report
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-0 py-3">
+        <div class="container-fluid px-4 text-center">
+            <p class="mb-0 small">&copy; 2026 DOCU-EXAM PRO.</p>
+        </div>
+    </footer>
+
+    <!-- jsPDF and Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Main JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
